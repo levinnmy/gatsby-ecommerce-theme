@@ -69,10 +69,10 @@ const Footer = (prop) => {
             })}
             <div className={styles.newsLetter}>
               <div className={styles.newsLetterContent}>
-                <span className={styles.linkTitle}>Newsletter</span>
+                <span className={styles.linkTitle}>Stay Connected</span>
                 <p className={styles.promoMessage}>
-                  Get 15% off your first purchase! Plus, be the first to know
-                  about sales, new product launches and exclusive offers!
+                  Follow my creative journey! Connect with me on social media to see 
+                  my latest fashion projects, styling work, and behind-the-scenes content.
                 </p>
                 <form
                   className={styles.newsLetterForm}
@@ -136,11 +136,6 @@ const Footer = (prop) => {
         <Container size={'large'} spacing={'min'}>
           <div className={styles.contentBottom}>
             <div className={styles.settings}>
-              <Dropdown
-                label={'Country/Region'}
-                optionList={Config.currencyList}
-              />
-              <Dropdown label={'Language'} optionList={Config.languageList} />
             </div>
             <div className={styles.copyrightContainer}>
               <div className={styles.creditCardContainer}>
@@ -167,14 +162,7 @@ const Footer = (prop) => {
                 )}
               </div>
               <span>
-                {new Date().getFullYear()} (c) . Built by{' '}
-                <Button target={true} href="https://www.matterdesign.com.au/">
-                  Matter.
-                </Button>{' '}
-                Powered by{' '}
-                <Button target={true} href="https://jamm.matter.design/">
-                  JAMM.™
-                </Button>
+                {new Date().getFullYear()} © Levina - Fashion Design Portfolio
               </span>
             </div>
           </div>
