@@ -1,26 +1,13 @@
-import React, { useRef } from 'react';
+import React from 'react';
 
 import Container from '../components/Container';
 import Hero from '../components/Hero';
-import ThemeLink from '../components/ThemeLink';
 import Layout from '../components/Layout/Layout';
 
 import * as styles from './about.module.css';
 import { toOptimizedImage } from '../helpers/general';
+
 const AboutPage = (props) => {
-  let historyRef = useRef();
-  let valuesRef = useRef();
-  let sustainabilityRef = useRef();
-
-  const handleScroll = (elementReference) => {
-    if (elementReference) {
-      window.scrollTo({
-        behavior: 'smooth',
-        top: elementReference.current.offsetTop - 280,
-      });
-    }
-  };
-
   return (
     <Layout disablePaddingBottom>
       <div className={styles.root}>
@@ -28,98 +15,103 @@ const AboutPage = (props) => {
         <Hero
           maxWidth={'900px'}
           image={'/about.png'}
-          title={`Sydney \n A British brand since 1860`}
+          title={`Levina \n Fashion Design Student & Creative Stylist`}
         />
 
-        <div className={styles.navContainer}>
-          <ThemeLink onClick={() => handleScroll(historyRef)} to={'#history'}>
-            History
-          </ThemeLink>
-          <ThemeLink onClick={() => handleScroll(valuesRef)} to={'#values'}>
-            Values
-          </ThemeLink>
-          <ThemeLink
-            onClick={() => handleScroll(sustainabilityRef)}
-            to={'#sustainability'}
-          >
-            Sustainability
-          </ThemeLink>
-        </div>
-
         <Container size={'large'} spacing={'min'}>
-          <div className={styles.detailContainer} ref={historyRef}>
+          <div className={styles.detailContainer}>
+            <h2 style={{ marginBottom: '30px', fontSize: '2rem' }}>About Me</h2>
+            
             <p>
-              Founded in 1860, Sydney is an innovative British brand with a
-              contemporary edge. We make timeless everyday luxury clothing.
+              Hi, I'm Levina—a third-year Fashion Design student at Asia University, originally 
+              from the vibrant city of Surabaya, Indonesia. My journey into the world of fashion 
+              began not in the classroom, but in my closet, where I would spend hours experimenting 
+              with different combinations of clothing, textures, colors, and patterns. For me, fashion 
+              has always been more than just what you wear—it's a form of self-expression, a way to 
+              tell your story without saying a word.
             </p>
             <br />
+            <p>
+              Growing up in Surabaya, I was constantly inspired by the rich cultural tapestry around 
+              me—the traditional batik patterns, the bold colors of Indonesian textiles, and the way 
+              people expressed their identity through their personal style. This early exposure to 
+              diverse aesthetics shaped my creative vision and sparked my passion for styling. I believe 
+              that fashion is not just about following trends; it's about curating looks that reflect 
+              personality, confidence, and individuality.
+            </p>
             <br />
             <p>
-              We created some of the world's first T-shirts and spent decades
-              perfecting the feel of the cotton. Today we are the only brand
-              that makes T-shirts in its own factory in the UK. And we do this
-              in the same factory we have occupied since 1937.
+              When I enrolled at Asia University to study Fashion Design, I knew I wanted to deepen my 
+              understanding of the technical side of fashion while staying true to my creative roots. 
+              Throughout my years here, I've had the incredible opportunity to participate in several 
+              fashion shows organized by the university. These experiences have allowed me to explore 
+              themes that resonate deeply with me—modern minimalism, cultural fusion, and the art of 
+              blending tradition with contemporary design.
+            </p>
+            <br />
+            <p>
+              Each fashion show has been a learning experience, pushing me to think critically about how 
+              clothing can convey emotion, challenge norms, and celebrate diversity. Whether I'm working 
+              on a collection inspired by Indonesian heritage or experimenting with sleek, modern silhouettes, 
+              my goal is always the same: to create wearable art that tells a story and makes the wearer 
+              feel empowered.
             </p>
           </div>
         </Container>
 
         <div className={styles.imageContainer}>
-          <img alt={'shirt brand'} src={toOptimizedImage('/about1.png')}></img>
+          <img alt={'levina fashion work'} src={toOptimizedImage('/about1.png')}></img>
         </div>
 
         <Container size={'large'} spacing={'min'}>
           <div className={styles.content}>
-            <h3>Our Values</h3>
-            <div ref={valuesRef}>
+            <h3>My Design Philosophy</h3>
+            <div>
               <p>
-                Sunspel produced some of the world's earliest T-shirts. In the
-                late 1800s the business made luxury tunics and undershirts from
-                lightweight Sea Island cotton for export to the Far East and
-                other warm climates. While these garments initially had silk
-                buttoned plackets, these were removed in the early 1900s and
-                replaced with simple bound necks to reduce manufacturing costs -
-                creating the T-shirt. We've supplied the world as the T-shirt
-                has evolved from underwear to outerwear, from symbol of youthful
-                rebellion to everyday wardrobe staple, and we've spent decades
-                refining its every last aspect.
+                For me, fashion design is about more than aesthetics—it's about intention. I approach 
+                each project with the mindset of a storyteller, asking myself: What narrative am I trying 
+                to convey? How can I bridge the gap between individuality and culture? How can I transform 
+                raw ideas into something tangible and beautiful?
               </p>
-              <ol>
-                <li>Be an ecowear</li>
-                <li>Sophisticated and not mass-produced</li>
-                <li>Only natural materials</li>
-              </ol>
-              <img alt={'founder'} src={toOptimizedImage('/about2.png')}></img>
+              <br />
+              <p>
+                I'm particularly drawn to the challenge of combining various elements—mixing different 
+                fabrics, playing with unexpected color palettes, and layering pieces to create depth and 
+                dimension. Styling, for me, is like putting together a puzzle where every piece matters. 
+                The right accessories, the perfect fit, the choice between bold and understated—all of 
+                these decisions contribute to the final look.
+              </p>
+              <br />
+              <p>
+                As I continue my journey in fashion, I'm excited to keep pushing boundaries, learning from 
+                other creatives, and refining my craft. My ultimate aspiration is to become a designer who 
+                not only creates beautiful clothing but also uses fashion as a medium to celebrate diversity, 
+                honor cultural heritage, and empower individuals to express their true selves.
+              </p>
+              <img alt={'levina at work'} src={toOptimizedImage('/about2.png')} style={{ marginTop: '30px' }}></img>
             </div>
-            <h3>Sustainability</h3>
-            <div id={'#sustainability'} ref={sustainabilityRef}>
+            
+            <h3 style={{ marginTop: '50px' }}>Looking Ahead</h3>
+            <div>
               <p>
-                Our founder, Thomas Hill, had both an eye for quality and a
-                desire to innovate. As well as using the finest fibres such as
-                Sea Island cotton, cashmere and silk, he invented his own
-                fabrics. Sunspel continues this commitment to innovation today
-                and our unique fabrics include: Q100 Sea Island cotton, Q82
-                Supima cotton, Q75 warp knit mesh cotton and Q14 warp knit
-                cellular cotton. The technology behind these fabrics remains
-                unchanged today and all Sunspel products use the finest cottons,
-                wools and fibres.
+                As I look toward the future, I'm eager to explore more opportunities in fashion styling, 
+                art direction, and visual aesthetics. I want to collaborate with like-minded creatives, 
+                participate in more fashion shows, and eventually build a portfolio that reflects my 
+                unique perspective on style and design.
               </p>
+              <br />
               <p>
-                Made in Long Eaton, England and crafted from our luxurious long
-                staple Supima cotton for unparalleled softness, comfort and
-                durability, the Sunspel T-shirt has a classic fit and only the
-                most essential details.{' '}
-              </p>
-              <p>
-                With over 100 years spent perfecting fabric, fit and style, the
-                Sunspel Classic T-shirt is recognised as the finest in the
-                world.
+                Whether it's through a carefully curated photoshoot, a runway collection, or even everyday 
+                styling, I'm committed to making fashion that's authentic, thoughtful, and inspiring. Thank 
+                you for taking the time to learn more about me and my work. I'm always open to new 
+                collaborations and creative conversations, so feel free to reach out!
               </p>
             </div>
           </div>
         </Container>
 
         <div className={styles.imageContainer}>
-          <img alt={'shirt backwards'} src={toOptimizedImage('/about3.png')}></img>
+          <img alt={'fashion inspiration'} src={toOptimizedImage('/about3.png')}></img>
         </div>
       </div>
     </Layout>
